@@ -1078,3 +1078,75 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+// iOS Ana Ekran PNG Simgesi Üretici
+function generateAppleTouchIcon() {
+  const link = document.getElementById('appleTouchIcon');
+  if (!link) return;
+
+  const size = 180;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  // Arka plan gradyanı
+  const grad = ctx.createLinearGradient(0, 0, size, size);
+  grad.addColorStop(0, '#4f46e5');
+  grad.addColorStop(1, '#7c3aed');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+
+  // Takvim gövdesi
+  ctx.strokeStyle = '#ffffff';
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+  ctx.lineWidth = 7;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  const x = 36, y = 48, w = 108, h = 96, r = 13;
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Takvim üst şeridi
+  ctx.beginPath();
+  ctx.moveTo(36, 76);
+  ctx.lineTo(144, 76);
+  ctx.stroke();
+
+  // Takvim halkaları
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.moveTo(65, 34);
+  ctx.lineTo(65, 56);
+  ctx.moveTo(115, 34);
+  ctx.lineTo(115, 56);
+  ctx.stroke();
+
+  // Saat dairesi ve akrep-yelkovan
+  ctx.lineWidth = 6.5;
+  ctx.beginPath();
+  ctx.arc(90, 110, 19, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(90, 99);
+  ctx.lineTo(90, 110);
+  ctx.lineTo(98, 115);
+  ctx.stroke();
+
+  link.href = canvas.toDataURL('image/png');
+}
+
+document.addEventListener('DOMContentLoaded', generateAppleTouchIcon);
