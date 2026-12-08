@@ -1,0 +1,18 @@
+{
+  "name": "Gün Bulucu & Tarihte Bugün",
+  "short_name": "Tarihte Bugün",
+  "description": "Seçtiğiniz tarihin gününü hesaplayın ve o yılın önemli olaylarını keşfedin.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#4f46e5",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

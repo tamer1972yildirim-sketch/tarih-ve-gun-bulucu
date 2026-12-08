@@ -2,8 +2,19 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Gün Bulucu & O Yılın Önemli Olayları</title>
+
+  <!-- PWA & Ana Ekrana Ekleme Ayarları -->
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="description" content="Seçtiğiniz tarihin haftanın hangi gününe denk geldiğini hesaplayın ve o yılın Dünya ile Türkiye'deki önemli olaylarını keşfedin.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Tarihte Bugün">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,7 +90,6 @@
               </label>
               <select id="dayInput" class="form-control" required>
                 <option value="" disabled selected>Gün seçin</option>
-                <!-- 1 - 31 JS ile veya statik eklendi -->
               </select>
             </div>
 
@@ -118,7 +128,7 @@
                 </svg>
                 Yıl
               </label>
-              <input type="number" id="yearInput" class="form-control" placeholder="Örn: 1972" min="1" max="2026" required>
+              <input type="number" id="yearInput" class="form-control" placeholder="Örn: 1972" min="1" max="2026" inputmode="numeric" required>
             </div>
           </div>
 
@@ -159,7 +169,7 @@
         <p class="loading-text">Tarih sayfaları taranıyor ve gün hesaplanıyor...</p>
       </div>
 
-      <!-- Sonuç Paneli (Arama yapıldığında dinamik doldurulur) -->
+      <!-- Sonuç Paneli -->
       <section id="resultSection" class="result-section hidden">
         <!-- 1. Haftanın Günü & Tarih Özeti Kartı -->
         <div class="card result-hero-card">
@@ -209,7 +219,6 @@
 
         <!-- 2. Olaylar 4 Kartlı Grid (Yıl Bazlı) -->
         <div class="events-grid">
-          <!-- 1. Kart: 🌍 Dünyada Olaylar -->
           <div class="card event-column world-column">
             <div class="column-header">
               <div class="column-icon world-icon">🌍</div>
@@ -218,12 +227,9 @@
                 <span id="worldColumnSubtitle" class="column-subtitle">O yıla ait küresel tarihsel gelişmeler</span>
               </div>
             </div>
-            <div id="worldEventsList" class="events-list">
-              <!-- JS ile doldurulacak -->
-            </div>
+            <div id="worldEventsList" class="events-list"></div>
           </div>
 
-          <!-- 2. Kart: 🎬 Dünyada Magazin & Kültür -->
           <div class="card event-column world-culture-column">
             <div class="column-header">
               <div class="column-icon world-culture-icon">🎬</div>
@@ -232,12 +238,9 @@
                 <span id="worldCultureColumnSubtitle" class="column-subtitle">Dünya genelinde sinema, müzik ve popüler kültür</span>
               </div>
             </div>
-            <div id="worldCultureEventsList" class="events-list">
-              <!-- JS ile doldurulacak -->
-            </div>
+            <div id="worldCultureEventsList" class="events-list"></div>
           </div>
 
-          <!-- 3. Kart: 🇹🇷 Türkiye'de Olaylar -->
           <div class="card event-column turkey-column">
             <div class="column-header">
               <div class="column-icon turkey-icon">🇹🇷</div>
@@ -246,12 +249,9 @@
                 <span id="turkeyColumnSubtitle" class="column-subtitle">O yıla ait ulusal tarihsel gelişmeler</span>
               </div>
             </div>
-            <div id="turkeyEventsList" class="events-list">
-              <!-- JS ile doldurulacak -->
-            </div>
+            <div id="turkeyEventsList" class="events-list"></div>
           </div>
 
-          <!-- 4. Kart: 🎭 Türkiye'de Magazin & Kültür -->
           <div class="card event-column turkey-culture-column">
             <div class="column-header">
               <div class="column-icon turkey-culture-icon">🎭</div>
@@ -260,9 +260,7 @@
                 <span id="turkeyCultureColumnSubtitle" class="column-subtitle">Yeşilçam, müzik, sanat ve magazin gelişmeleri</span>
               </div>
             </div>
-            <div id="turkeyCultureEventsList" class="events-list">
-              <!-- JS ile doldurulacak -->
-            </div>
+            <div id="turkeyCultureEventsList" class="events-list"></div>
           </div>
         </div>
       </section>
@@ -270,10 +268,21 @@
 
     <!-- Alt Bilgi -->
     <footer class="app-footer">
-      <p>Tarih & Kültür Rehberi • Doğru Takvim Hesaplayıcı & Vikipedi Tarih Arşivi</p>
+      <div class="footer-credit">
+        <span class="footer-badge">Tasarım & Geliştirme: <strong>Tamer Yıldırım</strong></span>
+      </div>
+      <p class="footer-desc">Tarih & Kültür Rehberi • Doğru Takvim Hesaplayıcı & Vikipedi Tarih Arşivi</p>
+      <p class="footer-copy">© 2026 Tamer Yıldırım • Tüm Hakları Saklıdır</p>
     </footer>
   </div>
 
   <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
