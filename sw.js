@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tarihte-bugun-v1';
+const CACHE_NAME = 'tarihte-bugun-v2';
 const ASSETS = [
   './',
   './index.html',
